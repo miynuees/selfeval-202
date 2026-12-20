@@ -172,6 +172,7 @@
       <div class="ptext" id="ptext"></div>
       <div class="progress"><i id="pbar" style="width:0"></i></div>
     </div>
+    <div class="notice hidden" id="previewNotice" style="background:#eef3fb;border-color:#c6d4ec">선생님 미리보기예요. 써 봐도 저장되지 않아요.</div>
     <div class="notice hidden" id="lockNotice" style="background:#f3eeea;border-color:#ddd2c7">지금은 작성 기간이 끝나서 내용을 볼 수만 있어요.</div>
     <div id="areas"></div>
     <div class="submit-wrap" id="submitWrap">
@@ -197,6 +198,7 @@
     <div class="bar">
       <div class="who"><b>자기 평가서 모아보기</b> · 2학년 2반</div>
       <div style="display:flex;gap:8px">
+        <button class="btn sub sm" id="btnPreview">학생 화면 미리보기</button>
         <button class="btn sub sm" id="btnReload">새로고침</button>
         <button class="btn sub sm" id="btnTOut">나가기</button>
       </div>
@@ -314,7 +316,7 @@ async function loadSettings(){ try{ const s=await C_SET.get(); if(s.exists) sett
 let me = null;          // {sid,name}
 let answers = {};       // id -> text
 let submitted = false;
-let dirty = false, saveTimer = null;
+let dirty = false, saveTimer = null, preview = false;
 
 async function studentLogin(){
   const sid=$('inSid').value.trim(), name=$('inName').value.trim().replace(/\s+/g,''), pw=$('inPw').value.trim();
@@ -369,6 +371,7 @@ function renderAreas(){
     ta.addEventListener('input', ()=>{
       answers[ta.dataset.id]=ta.value; ta.classList.remove('empty-warn');
       updateCounts(); dirty=true; $('saveState').textContent='고치는 중…';
+      if(preview){ $('saveState').textContent='미리보기 · 저장 안 됨'; return; }
       localStorage.setItem('selfeval202_draft_'+me.sid, JSON.stringify(answers));
       clearTimeout(saveTimer); saveTimer=setTimeout(()=>saveServer(false), 2500);
     });
@@ -388,13 +391,14 @@ async function openForm(){
   $('meLabel').textContent = `${me.sid} ${me.name}`;
   renderAreas();
   answers={}; submitted=false;
-  try{
+  $('previewNotice').classList.toggle('hidden', !preview);
+  if(!preview) try{
     const snap=await C_ANS.doc(me.sid).get();
     if(snap.exists){ const d=snap.data(); answers=Object.assign({}, d.answers||{}); submitted=!!d.submitted;
       $('saveState').textContent = d.updatedAt ? `마지막 저장 ${fmtTime(d.updatedAt)}` : ''; }
   }catch(e){ toast('불러오지 못했어요. 새로고침해 주세요.'); }
   // 서버보다 이 기기 초안이 더 길면(저장 전에 나갔을 때) 초안을 살림
-  try{
+  if(!preview) try{
     const dr=JSON.parse(localStorage.getItem('selfeval202_draft_'+me.sid)||'null');
     if(dr){ let used=false; FIELDS.forEach(f=>{ if((dr[f.id]||'').length > (answers[f.id]||'').length){ answers[f.id]=dr[f.id]; used=true; } }); if(used){ dirty=true; saveServer(false); } }
   }catch(e){}
@@ -406,6 +410,7 @@ async function openForm(){
 
 async function saveServer(manual){
   if(!me || settings.locked) return;
+  if(preview){ if(manual) toast('미리보기라 저장되지 않아요.'); return; }
   if(!dirty && !manual) return;
   clearTimeout(saveTimer);
   $('saveState').textContent='저장 중…';
@@ -428,6 +433,7 @@ async function submitForm(){
     toast(empty.length ? `아직 비어 있는 칸이 ${empty.length}개 있어요.` : '"없음", "모르겠음" 대신 떠오르는 일을 적어 주세요.');
     return;
   }
+  if(preview){ toast('미리보기에서는 제출되지 않아요. (빈칸 검사는 통과)'); return; }
   submitted=true; dirty=true;
   await C_ANS.doc(me.sid).set({ submittedAt:firebase.firestore.FieldValue.serverTimestamp() }, { merge:true }).catch(()=>{});
   await saveServer(false);
@@ -535,13 +541,14 @@ $('btnLogin').onclick=studentLogin;
 ['inSid','inName','inPw'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') studentLogin(); }));
 $('btnSave').onclick=()=>saveServer(true);
 $('btnSubmit').onclick=submitForm;
-$('btnLogout').onclick=async()=>{ if(dirty) await saveServer(false); localStorage.removeItem('selfeval202_me'); me=null; $('inPw').value=''; show('vLogin'); };
+$('btnLogout').onclick=async()=>{ if(preview){ preview=false; me=null; $('btnLogout').textContent='나가기'; show('vTeacher'); return; } if(dirty) await saveServer(false); localStorage.removeItem('selfeval202_me'); me=null; $('inPw').value=''; show('vLogin'); };
 $('toTeacher').onclick=e=>{ e.preventDefault(); show('vTLogin'); setTimeout(()=>$('inTPw').focus(),50); };
 $('backStudent').onclick=e=>{ e.preventDefault(); show('vLogin'); };
 async function enterTeacher(){ sessionStorage.setItem('selfeval202_t','1'); show('vTeacher'); curSid=null; try{ await teacherLoad(); }catch(e){ toast('불러오지 못했어요.'); } }
 $('btnTLogin').onclick=()=>{ if($('inTPw').value===TEACHER_PW) enterTeacher(); else $('tErr').textContent='비밀번호가 맞지 않아요.'; };
 $('inTPw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('btnTLogin').click(); });
 $('btnTOut').onclick=()=>{ sessionStorage.removeItem('selfeval202_t'); $('inTPw').value=''; show('vLogin'); };
+$('btnPreview').onclick=async()=>{ preview=true; me={sid:'20200',name:'미리보기'}; await openForm(); $('meLabel').textContent='선생님 미리보기'; $('btnLogout').textContent='선생님 화면으로'; };
 $('btnReload').onclick=()=>teacherLoad().then(()=>toast('새로 불러왔어요.'));
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ tTab=b.dataset.t; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
   $('tStudent').classList.toggle('hidden',tTab!=='student'); $('tArea').classList.toggle('hidden',tTab!=='area'); $('tSetting').classList.toggle('hidden',tTab!=='setting'); });
