@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>2026 자기 평가서 · 2학년 2반</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf7f1; --paper:#fffdf9; --ink:#3f3a36; --ink2:#7a716a; --mute:#b5aca4;
+    --line:#ece3d8; --peach:#f6d8c8; --peach-d:#d98c6c; --sage:#dbe8d6; --sage-d:#6f9a68;
+    --lav:#e6e0f3; --lav-d:#8b7bb8; --red:#d0615b;
+    --shadow:0 6px 22px rgba(120,90,60,.08);
+    --serif:'Gowun Batang','Noto Sans KR',serif; --sans:'Gowun Dodum','Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
+    background:linear-gradient(170deg,#fdf3ec 0%,#fbf7f1 40%,#f1f4ec 100%);background-attachment:fixed;min-height:100vh}
+  button{font-family:inherit;cursor:pointer}
+  input,textarea,select{font-family:inherit;color:var(--ink)}
+  .hidden{display:none!important}
+  .app{max-width:760px;margin:0 auto;padding:22px 14px 90px}
+
+  .hero{text-align:center;padding:10px 0 18px}
+  .hero .eyebrow{font-size:13px;color:var(--peach-d);letter-spacing:.12em}
+  .hero h1{font-family:var(--serif);font-size:28px;margin:4px 0 6px;font-weight:700}
+  .hero p{margin:0;color:var(--ink2);font-size:15px}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px;margin-bottom:16px}
+  .notice{font-size:14px;color:var(--ink2);background:#fff6ee;border:1px dashed #efcdb8;border-radius:14px;padding:12px 14px;margin-bottom:16px}
+  .notice b{color:var(--red);font-weight:normal}
+
+  label.f{display:block;font-size:14px;color:var(--ink2);margin:12px 0 6px}
+  input.t{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;outline:none}
+  input.t:focus,textarea:focus{border-color:var(--peach-d);box-shadow:0 0 0 3px rgba(217,140,108,.15)}
+  .btn{border:none;border-radius:12px;padding:12px 18px;font-size:15px;background:var(--peach-d);color:#fff;transition:transform .12s,opacity .12s}
+  .btn:hover{opacity:.92}.btn:active{transform:scale(.98)}
+  .btn.sub{background:#f2ebe3;color:var(--ink)}
+  .btn.sage{background:var(--sage-d)}
+  .btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+  .btn.block{width:100%}
+  .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+  .hint{font-size:13px;color:var(--mute);margin-top:6px}
+
+  /* 상단 바 */
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .who{font-size:15px}.who b{font-family:var(--serif)}
+  .save-state{font-size:13px;color:var(--mute)}
+
+  .progress{height:8px;background:#f1e9e0;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--peach-d),#e7b07f);border-radius:99px;transition:width .4s}
+  .ptext{font-size:13px;color:var(--ink2)}
+
+  /* 영역 카드 */
+  .area{position:relative}
+  .area .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+  .num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px}
+  .area:nth-child(3n+1) .num{background:var(--peach);color:#9c5233}
+  .area:nth-child(3n+2) .num{background:var(--sage);color:#476b42}
+  .area:nth-child(3n) .num{background:var(--lav);color:#5d4f8a}
+  .area h2{font-family:var(--serif);font-size:19px;margin:2px 0 0;line-height:1.4}
+  .area .desc{font-size:14px;color:var(--ink2);margin:2px 0 0}
+  .q{margin-top:14px}
+  .q .ql{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;margin-bottom:6px}
+  .q .cnt{font-size:12px;color:var(--mute);flex:none}
+  textarea{width:100%;min-height:110px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px;line-height:1.7;background:#fffefc;outline:none}
+  textarea.empty-warn{border-color:#efb5ad;background:#fff8f6}
+  textarea[readonly]{background:#f7f3ee;color:var(--ink2)}
+  .done-tag{position:absolute;top:18px;right:18px;font-size:12px;color:var(--sage-d);background:#eef5eb;border-radius:99px;padding:2px 10px}
+
+  .submit-wrap{position:sticky;bottom:12px;z-index:5;display:flex;gap:10px;background:rgba(255,253,249,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+  .submit-wrap .btn{flex:1}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#3f3a36;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .foot{text-align:center;margin-top:26px}
+  .foot a{font-size:12px;color:var(--mute);text-decoration:none}
+
+  /* ── 선생님 ── */
+  .app.wide{max-width:1180px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-size:14px;color:var(--ink2)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:13px;color:var(--ink2)}
+  .stat b{display:block;font-size:22px;color:var(--ink);font-family:var(--serif)}
+  .split{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  .slist{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;max-height:75vh;overflow:auto;position:sticky;top:12px}
+  .srow{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;font-size:14px;cursor:pointer}
+  .srow:hover{background:#faf4ee}
+  .srow.on{background:#f6e7dc}
+  .pill{font-size:11.5px;border-radius:99px;padding:2px 9px;flex:none}
+  .pill.ok{background:#e6f1e2;color:#4d7a47}
+  .pill.mid{background:#fbeedd;color:#a8692f}
+  .pill.no{background:#f3eeea;color:#a59a91}
+  .detail h3{font-family:var(--serif);margin:0 0 4px;font-size:21px}
+  .meta{font-size:13px;color:var(--mute);margin-bottom:12px}
+  .ans-block{border-top:1px solid var(--line);padding:14px 0}
+  .ans-block:first-of-type{border-top:none}
+  .ans-block h4{margin:0 0 8px;font-family:var(--serif);font-size:16px}
+  .ans-q{font-size:13px;color:var(--ink2);margin:8px 0 2px}
+  .ans-t{white-space:pre-wrap;font-size:15px}
+  .ans-t.none{color:var(--mute)}
+  .toolrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .chk{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+  select.t{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .byarea-item{border-top:1px solid var(--line);padding:12px 0}
+  .byarea-item .nm{font-family:var(--serif);font-weight:700;margin-bottom:4px}
+  .qr{display:flex;justify-content:center;margin:12px 0}
+  .qr img{width:180px;height:180px;border:8px solid #fff;border-radius:12px;box-shadow:var(--shadow)}
+  .linkbox{display:flex;gap:8px}.linkbox input{flex:1}
+  .mini-table{width:100%;border-collapse:collapse;font-size:14px}
+  .mini-table td{padding:7px 6px;border-top:1px solid var(--line)}
+
+  @media print{
+    body{background:#fff}.no-print,.tabs,.slist,.stats,.toolrow{display:none!important}
+    .split{display:block}.card{box-shadow:none;border:none;padding:0}
+    .ans-block{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 로그인 -->
+  <section id="vLogin">
+    <div class="hero">
+      <div class="eyebrow">2학년 2반</div>
+      <h1>2026학년도 자기 평가서</h1>
+      <p>2반에서 보낸 2026년을 돌아보며, 나의 1년을 정리해 봅시다.</p>
+    </div>
+    <div class="card">
+      <label class="f">학번 (5자리, 예: 20201)</label>
+      <input class="t" id="inSid" inputmode="numeric" maxlength="5" autocomplete="off">
+      <label class="f">이름</label>
+      <input class="t" id="inName" autocomplete="off">
+      <label class="f">비밀번호 (숫자 4자리)</label>
+      <input class="t" id="inPw" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="hint">처음 들어오면 지금 적은 비밀번호로 등록돼요. 다음에 이어 쓸 때 같은 비밀번호를 넣으면 됩니다.</div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn block" id="btnLogin">시작하기</button>
+    </div>
+    <div class="foot"><a href="#" id="toTeacher">선생님</a></div>
+  </section>
+
+  <!-- 학생 작성 -->
+  <section id="vForm" class="hidden">
+    <div class="bar">
+      <div class="who"><b id="meLabel"></b></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="save-state" id="saveState"></span>
+        <button class="btn sub sm" id="btnLogout">나가기</button>
+      </div>
+    </div>
+    <div class="hero" style="padding-top:0">
+      <div class="eyebrow">2학년 2반</div>
+      <h1>2026학년도 자기 평가서</h1>
+      <p>2반에서 보낸 2026년을 돌아보며, 나의 1년을 정리해 봅시다.</p>
+    </div>
+    <div class="notice">
+      ※ 생활기록부 작성에 참고하는 자료이며, 쓴 내용을 그대로 기록하는 것은 아닙니다.<br>
+      ※ 자세히, 정성스럽게 작성해 주세요. <b>"없음", "모르겠음", 빈칸은 안 됩니다.</b><br>
+      ※ 사례는 <b>올해 활동 중에서, 교과 시간은 빼고</b> 떠올려 주세요.<br>
+      ※ 쓰는 동안 자동으로 저장됩니다. 나갔다가 다시 들어와도 이어 쓸 수 있어요.
+    </div>
+    <div class="card" style="padding:14px 18px">
+      <div class="ptext" id="ptext"></div>
+      <div class="progress"><i id="pbar" style="width:0"></i></div>
+    </div>
+    <div class="notice hidden" id="lockNotice" style="background:#f3eeea;border-color:#ddd2c7">지금은 작성 기간이 끝나서 내용을 볼 수만 있어요.</div>
+    <div id="areas"></div>
+    <div class="submit-wrap" id="submitWrap">
+      <button class="btn sub" id="btnSave">임시 저장</button>
+      <button class="btn sage" id="btnSubmit">제출하기</button>
+    </div>
+  </section>
+
+  <!-- 선생님 로그인 -->
+  <section id="vTLogin" class="hidden">
+    <div class="hero"><h1>선생님 화면</h1></div>
+    <div class="card">
+      <label class="f">비밀번호</label>
+      <input class="t" id="inTPw" type="password" inputmode="numeric">
+      <div class="err" id="tErr"></div>
+      <button class="btn block" id="btnTLogin">들어가기</button>
+    </div>
+    <div class="foot"><a href="#" id="backStudent">학생 화면으로</a></div>
+  </section>
+
+  <!-- 선생님 -->
+  <section id="vTeacher" class="hidden">
+    <div class="bar">
+      <div class="who"><b>자기 평가서 모아보기</b> · 2학년 2반</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn sub sm" id="btnReload">새로고침</button>
+        <button class="btn sub sm" id="btnTOut">나가기</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-t="student">학생별</button>
+      <button class="tab" data-t="area">영역별</button>
+      <button class="tab" data-t="setting">설정</button>
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div id="tStudent">
+      <div class="split">
+        <div class="slist" id="slist"></div>
+        <div class="card detail" id="detail"><div class="meta">왼쪽에서 학생을 고르세요.</div></div>
+      </div>
+    </div>
+
+    <div id="tArea" class="hidden">
+      <div class="card">
+        <div class="toolrow">
+          <select class="t" id="areaSel"></select>
+          <button class="btn sub sm" id="btnCopyArea">이 영역 전체 복사</button>
+          <label class="chk"><input type="checkbox" id="hideName2" checked> 이름 빼고 복사</label>
+        </div>
+        <div id="areaList"></div>
+      </div>
+    </div>
+
+    <div id="tSetting" class="hidden">
+      <div class="card">
+        <h3 style="font-family:var(--serif);margin:0 0 6px">학생 접속 링크</h3>
+        <div class="linkbox"><input class="t" id="linkIn" readonly><button class="btn sm" id="btnCopyLink">복사</button></div>
+        <div class="qr" id="qrBox"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--serif);margin:0 0 6px">작성 잠그기</h3>
+        <div class="meta">잠그면 학생은 쓴 내용을 볼 수만 있고 고칠 수 없어요.</div>
+        <button class="btn sm" id="btnLock"></button>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--serif);margin:0 0 6px">학급 명단</h3>
+        <div class="meta">한 줄에 "학번 이름". 넣어 두면 안 쓴 학생도 목록에 보이고, 학생이 학번·이름을 잘못 넣으면 막아줘요.</div>
+        <textarea id="rosterIn" style="min-height:200px" placeholder="20201 김하나&#10;20202 이두리"></textarea>
+        <div style="margin-top:8px"><button class="btn sm" id="btnSaveRoster">명단 저장</button></div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--serif);margin:0 0 6px">들어온 학생 · 비밀번호 초기화</h3>
+        <div class="meta">학생이 비밀번호를 잊으면 초기화하세요. 다음에 들어올 때 새 비밀번호로 등록됩니다. 쓴 내용은 그대로 남아요.</div>
+        <table class="mini-table" id="pwTable"></table>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--serif);margin:0 0 6px">내려받기</h3>
+        <button class="btn sm" id="btnCsv">엑셀(CSV)로 내려받기</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+/* ───────── 문항 (자기 평가서 2~3쪽: 3. 행동 관련 + 마무리) ───────── */
+const AREAS = [
+  { key:'char', title:'성격(인성)', desc:'나의 성격에서 좋은 점을 적어 주세요.',
+    qs:[ {k:'good', label:'성격의 장점'},
+         {k:'case', label:'그 장점을 친구나 선생님께 인정받은 사례'} ] },
+  { key:'conflict', title:'갈등을 조정하거나 극복한 사례', desc:'올해 활동 중에서 (교과 시간 제외)',
+    qs:[ {k:'what', label:'구체적인 내용, 과정, 사례'},
+         {k:'learn', label:'그 일을 통해 배우고 느낀 점, 성장한 내용, 변화된 것'} ] },
+  { key:'lead', title:'리더십을 발휘한 사례', desc:'올해 활동 중에서 (교과 시간 제외)',
+    qs:[ {k:'what', label:'구체적인 내용, 과정, 사례'},
+         {k:'learn', label:'그 일을 통해 배우고 느낀 점, 성장한 내용, 변화된 것'} ] },
+  { key:'coop', title:'협력 활동을 한 사례', desc:'올해 활동 중에서 (교과 시간 제외)',
+    qs:[ {k:'what', label:'구체적인 내용, 과정, 사례'},
+         {k:'learn', label:'그 일을 통해 배우고 느낀 점, 성장한 내용, 변화된 것'} ] },
+  { key:'share', title:'나눔, 배려를 실천한 사례', desc:'올해 활동 중에서 (교과 시간 제외)',
+    qs:[ {k:'what', label:'구체적인 내용, 과정, 사례'},
+         {k:'learn', label:'그 일을 통해 배우고 느낀 점, 성장한 내용, 변화된 것'} ] },
+  { key:'adv', title:'역경을 극복한 사례', desc:'올해 활동 중에서 (교과 시간 제외)',
+    qs:[ {k:'what', label:'구체적인 내용, 과정, 사례'},
+         {k:'learn', label:'그 일을 통해 배우고 느낀 점, 성장한 내용, 변화된 것'} ] },
+  { key:'end', title:'1년을 마치며', desc:'1년 동안 학교생활을 마친 소감과, 더 하고 싶은 말을 자유롭게 적어 주세요.',
+    qs:[ {k:'text', label:'소감 및 하고 싶은 말'} ] },
+];
+const FIELDS = AREAS.flatMap(a => a.qs.map(q => ({ id:a.key+'_'+q.k, area:a, q })));
+const SHORT = { char_good:'장점', char_case:'인정받은 사례', end_text:'' };
+const shortLabel = id => (id in SHORT) ? SHORT[id] : (id.endsWith('_what') ? '내용' : '배우고 느낀 점');
+
+/* ───────── Firebase ───────── */
+firebase.initializeApp({
+  apiKey:"AIzaSyBtSooSc-eg4zMHQ_QF-ErmYJmtaYT1Fkg", authDomain:"limi-88231.firebaseapp.com",
+  projectId:"limi-88231", messagingSenderId:"361025367626", appId:"1:361025367626:web:19d4e19d54558d4a79c0b3"
+});
+const db = firebase.firestore();
+const C_SET = db.collection('selfeval202_settings').doc('main');
+const C_STU = db.collection('selfeval202_students');
+const C_ANS = db.collection('selfeval202_answers');
+const TEACHER_PW = '0615';
+
+/* ───────── 도우미 ───────── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
+async function sha(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode('selfeval202:'+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function show(id){ ['vLogin','vForm','vTLogin','vTeacher'].forEach(v=>$(v).classList.toggle('hidden', v!==id)); $('app').classList.toggle('wide', id==='vTeacher'); window.scrollTo(0,0); }
+function fmtTime(ts){ if(!ts) return ''; const d = ts.toDate ? ts.toDate() : new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+const filled = v => !!(v && v.trim());
+function parseRoster(txt){ const m={}; (txt||'').split(/\n/).forEach(l=>{ const p=l.trim().split(/\s+/); if(p[0] && /^\d{5}$/.test(p[0])) m[p[0]]=p.slice(1).join(' '); }); return m; }
+let settings = { roster:'', locked:false };
+async function loadSettings(){ try{ const s=await C_SET.get(); if(s.exists) settings=Object.assign({roster:'',locked:false}, s.data()); }catch(e){} }
+
+/* ───────── 학생 ───────── */
+let me = null;          // {sid,name}
+let answers = {};       // id -> text
+let submitted = false;
+let dirty = false, saveTimer = null;
+
+async function studentLogin(){
+  const sid=$('inSid').value.trim(), name=$('inName').value.trim().replace(/\s+/g,''), pw=$('inPw').value.trim();
+  const err=$('loginErr'); err.textContent='';
+  if(!/^\d{5}$/.test(sid)) return err.textContent='학번 5자리를 숫자로 적어 주세요.';
+  if(!name) return err.textContent='이름을 적어 주세요.';
+  if(!/^\d{4}$/.test(pw)) return err.textContent='비밀번호는 숫자 4자리예요.';
+  $('btnLogin').disabled=true;
+  try{
+    await loadSettings();
+    const roster=parseRoster(settings.roster);
+    if(Object.keys(roster).length){
+      if(!(sid in roster)) throw new Error('명단에 없는 학번이에요. 학번을 다시 확인해 주세요.');
+      if(roster[sid].replace(/\s+/g,'')!==name) throw new Error('학번과 이름이 명단과 맞지 않아요.');
+    }
+    const h=await sha(sid+':'+pw);
+    const ref=C_STU.doc(sid), snap=await ref.get();
+    if(snap.exists && snap.data().pw){
+      if(snap.data().pw!==h) throw new Error('비밀번호가 맞지 않아요. 잊었다면 선생님께 말씀드리세요.');
+      if(snap.data().name && snap.data().name!==name) throw new Error('이 학번은 다른 이름으로 등록되어 있어요.');
+    } else {
+      await ref.set({ sid, name, pw:h, createdAt:firebase.firestore.FieldValue.serverTimestamp() }, { merge:true });
+    }
+    me={sid,name};
+    localStorage.setItem('selfeval202_me', JSON.stringify({sid,name,h}));
+    await openForm();
+  }catch(e){ err.textContent = e.message || '접속하지 못했어요. 인터넷 연결을 확인해 주세요.'; }
+  finally{ $('btnLogin').disabled=false; }
+}
+
+async function autoLogin(){
+  try{
+    const s=JSON.parse(localStorage.getItem('selfeval202_me')||'null'); if(!s) return false;
+    const snap=await C_STU.doc(s.sid).get();
+    if(!snap.exists || snap.data().pw!==s.h) { localStorage.removeItem('selfeval202_me'); return false; }
+    await loadSettings();
+    me={sid:s.sid,name:s.name}; await openForm(); return true;
+  }catch(e){ return false; }
+}
+
+function renderAreas(){
+  $('areas').innerHTML = AREAS.map((a,i)=>`
+    <div class="card area" id="area_${a.key}">
+      <span class="done-tag hidden" id="done_${a.key}">작성함</span>
+      <div class="head"><div class="num">${a.key==='end' ? '+' : i+1}</div>
+        <div><h2>${esc(a.title)}</h2><p class="desc">${esc(a.desc)}</p></div></div>
+      ${a.qs.map(q=>{ const id=a.key+'_'+q.k; return `
+        <div class="q"><div class="ql"><span>${esc(q.label)}</span><span class="cnt" id="cnt_${id}">0자</span></div>
+        <textarea id="ta_${id}" data-id="${id}"></textarea></div>`; }).join('')}
+    </div>`).join('');
+  document.querySelectorAll('#areas textarea').forEach(ta=>{
+    ta.addEventListener('input', ()=>{
+      answers[ta.dataset.id]=ta.value; ta.classList.remove('empty-warn');
+      updateCounts(); dirty=true; $('saveState').textContent='고치는 중…';
+      localStorage.setItem('selfeval202_draft_'+me.sid, JSON.stringify(answers));
+      clearTimeout(saveTimer); saveTimer=setTimeout(()=>saveServer(false), 2500);
+    });
+  });
+}
+
+function updateCounts(){
+  let n=0;
+  FIELDS.forEach(f=>{ const v=answers[f.id]||''; $('cnt_'+f.id).textContent=v.trim().length+'자'; if(filled(v)) n++; });
+  AREAS.forEach(a=>{ const all=a.qs.every(q=>filled(answers[a.key+'_'+q.k])); $('done_'+a.key).classList.toggle('hidden', !all); });
+  $('pbar').style.width = (n/FIELDS.length*100)+'%';
+  $('ptext').textContent = submitted ? `제출 완료 · ${n} / ${FIELDS.length}칸 작성 (제출 후에도 고칠 수 있어요)` : `${n} / ${FIELDS.length}칸 작성`;
+}
+
+async function openForm(){
+  show('vForm');
+  $('meLabel').textContent = `${me.sid} ${me.name}`;
+  renderAreas();
+  answers={}; submitted=false;
+  try{
+    const snap=await C_ANS.doc(me.sid).get();
+    if(snap.exists){ const d=snap.data(); answers=Object.assign({}, d.answers||{}); submitted=!!d.submitted;
+      $('saveState').textContent = d.updatedAt ? `마지막 저장 ${fmtTime(d.updatedAt)}` : ''; }
+  }catch(e){ toast('불러오지 못했어요. 새로고침해 주세요.'); }
+  // 서버보다 이 기기 초안이 더 길면(저장 전에 나갔을 때) 초안을 살림
+  try{
+    const dr=JSON.parse(localStorage.getItem('selfeval202_draft_'+me.sid)||'null');
+    if(dr){ let used=false; FIELDS.forEach(f=>{ if((dr[f.id]||'').length > (answers[f.id]||'').length){ answers[f.id]=dr[f.id]; used=true; } }); if(used){ dirty=true; saveServer(false); } }
+  }catch(e){}
+  FIELDS.forEach(f=>{ const ta=$('ta_'+f.id); ta.value=answers[f.id]||''; ta.readOnly=!!settings.locked; });
+  $('lockNotice').classList.toggle('hidden', !settings.locked);
+  $('submitWrap').classList.toggle('hidden', !!settings.locked);
+  updateCounts();
+}
+
+async function saveServer(manual){
+  if(!me || settings.locked) return;
+  if(!dirty && !manual) return;
+  clearTimeout(saveTimer);
+  $('saveState').textContent='저장 중…';
+  try{
+    await C_ANS.doc(me.sid).set({ sid:me.sid, name:me.name, answers, submitted,
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp() }, { merge:true });
+    dirty=false; $('saveState').textContent='저장됨 '+fmtTime(new Date());
+    if(manual) toast('저장했어요.');
+  }catch(e){ $('saveState').textContent='저장 실패 · 인터넷 확인'; if(manual) toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+}
+
+async function submitForm(){
+  const empty=FIELDS.filter(f=>!filled(answers[f.id]));
+  const bad=FIELDS.filter(f=>/^\s*(없음|없다|모르겠음|모름|모르겠다|x|X|-)\s*\.?\s*$/.test(answers[f.id]||''));
+  document.querySelectorAll('#areas textarea').forEach(t=>t.classList.remove('empty-warn'));
+  const flag=[...empty,...bad];
+  if(flag.length){
+    flag.forEach(f=>$('ta_'+f.id).classList.add('empty-warn'));
+    const first=$('ta_'+flag[0].id); first.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>first.focus(),400);
+    toast(empty.length ? `아직 비어 있는 칸이 ${empty.length}개 있어요.` : '"없음", "모르겠음" 대신 떠오르는 일을 적어 주세요.');
+    return;
+  }
+  submitted=true; dirty=true;
+  await C_ANS.doc(me.sid).set({ submittedAt:firebase.firestore.FieldValue.serverTimestamp() }, { merge:true }).catch(()=>{});
+  await saveServer(false);
+  updateCounts();
+  toast('제출했어요. 고칠 게 생기면 다시 들어와서 고치면 됩니다.');
+}
+
+window.addEventListener('beforeunload', ()=>{ if(dirty) saveServer(false); });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && dirty) saveServer(false); });
+
+/* ───────── 선생님 ───────── */
+let tStudents={}, tAnswers={}, curSid=null, tTab='student';
+
+async function teacherLoad(){
+  await loadSettings();
+  const [s,a]=await Promise.all([C_STU.get(), C_ANS.get()]);
+  tStudents={}; s.forEach(d=>tStudents[d.id]=d.data());
+  tAnswers={}; a.forEach(d=>tAnswers[d.id]=d.data());
+  renderTeacher();
+}
+function allSids(){
+  const roster=parseRoster(settings.roster);
+  const set=new Set([...Object.keys(roster), ...Object.keys(tStudents), ...Object.keys(tAnswers)]);
+  return [...set].sort().map(sid=>({ sid, name: roster[sid] || tAnswers[sid]?.name || tStudents[sid]?.name || '' }));
+}
+function statusOf(sid){
+  const d=tAnswers[sid]; if(!d) return {cls:'no', txt:'안 씀', n:0};
+  const n=FIELDS.filter(f=>filled(d.answers?.[f.id])).length;
+  if(d.submitted) return {cls:'ok', txt:'제출', n};
+  return n ? {cls:'mid', txt:`작성 중 ${n}/${FIELDS.length}`, n} : {cls:'no', txt:'안 씀', n};
+}
+function renderTeacher(){
+  const list=allSids();
+  const sub=list.filter(x=>statusOf(x.sid).cls==='ok').length, mid=list.filter(x=>statusOf(x.sid).cls==='mid').length;
+  $('stats').innerHTML=`<div class="stat"><b>${list.length}</b>전체</div><div class="stat"><b>${sub}</b>제출</div><div class="stat"><b>${mid}</b>작성 중</div><div class="stat"><b>${list.length-sub-mid}</b>안 씀</div>`;
+  $('slist').innerHTML=list.map(x=>{ const st=statusOf(x.sid); return `<div class="srow ${x.sid===curSid?'on':''}" data-sid="${x.sid}"><span>${x.sid} ${esc(x.name)}</span><span class="pill ${st.cls}">${st.txt}</span></div>`; }).join('') || '<div class="meta" style="padding:10px">아직 들어온 학생이 없어요.</div>';
+  $('slist').querySelectorAll('.srow').forEach(r=>r.onclick=()=>{ curSid=r.dataset.sid; renderTeacher(); });
+  renderDetail(); renderArea(); renderSetting();
+}
+function studentText(sid, hideName){
+  const x=allSids().find(v=>v.sid===sid)||{sid,name:''}; const d=tAnswers[sid]?.answers||{};
+  let out=`[${sid}${hideName?'':' '+x.name}] 자기 평가서\n`;
+  AREAS.forEach(a=>{ out+=`\n■ ${a.title}\n`; a.qs.forEach(q=>{ const id=a.key+'_'+q.k; const lab=shortLabel(id); out+= (lab?`- ${lab}: `:'')+((d[id]||'').trim()||'(안 씀)')+'\n'; }); });
+  return out;
+}
+function renderDetail(){
+  const el=$('detail');
+  if(!curSid){ el.innerHTML='<div class="meta">왼쪽에서 학생을 고르세요.</div>'; return; }
+  const x=allSids().find(v=>v.sid===curSid)||{sid:curSid,name:''}; const d=tAnswers[curSid]; const ans=d?.answers||{};
+  const st=statusOf(curSid);
+  el.innerHTML=`
+    <div class="toolrow no-print">
+      <button class="btn sm" id="btnCopyOne">복사</button>
+      <label class="chk"><input type="checkbox" id="hideName" checked> 이름 빼고 복사</label>
+      <button class="btn sub sm" id="btnPrint">인쇄 / PDF</button>
+    </div>
+    <h3>${curSid} ${esc(x.name)}</h3>
+    <div class="meta">${st.txt}${d?.updatedAt?' · 마지막 저장 '+fmtTime(d.updatedAt):''}${d?.submittedAt?' · 제출 '+fmtTime(d.submittedAt):''}</div>
+    ${AREAS.map(a=>`<div class="ans-block"><h4>${esc(a.title)}</h4>${a.qs.map(q=>{ const v=(ans[a.key+'_'+q.k]||'').trim(); return `<div class="ans-q">${esc(q.label)}</div><div class="ans-t ${v?'':'none'}">${v?esc(v):'안 씀'}</div>`; }).join('')}</div>`).join('')}`;
+  $('btnCopyOne').onclick=()=>copy(studentText(curSid, $('hideName').checked));
+  $('btnPrint').onclick=()=>window.print();
+}
+function renderArea(){
+  const sel=$('areaSel');
+  if(!sel.options.length) sel.innerHTML=AREAS.map((a,i)=>`<option value="${a.key}">${a.key==='end'?'':(i+1)+'. '}${esc(a.title)}</option>`).join('');
+  const a=AREAS.find(v=>v.key===sel.value)||AREAS[0];
+  const rows=allSids().filter(x=>a.qs.some(q=>filled(tAnswers[x.sid]?.answers?.[a.key+'_'+q.k])));
+  $('areaList').innerHTML = rows.length ? rows.map(x=>{ const d=tAnswers[x.sid].answers; return `<div class="byarea-item"><div class="nm">${x.sid} ${esc(x.name)}</div>${a.qs.map(q=>{ const v=(d[a.key+'_'+q.k]||'').trim(); return `<div class="ans-q">${esc(q.label)}</div><div class="ans-t ${v?'':'none'}">${v?esc(v):'안 씀'}</div>`; }).join('')}</div>`; }).join('') : '<div class="meta">이 영역을 쓴 학생이 아직 없어요.</div>';
+}
+function areaText(hideName){
+  const a=AREAS.find(v=>v.key===$('areaSel').value)||AREAS[0];
+  let out=`■ ${a.title}\n`;
+  allSids().forEach(x=>{ const d=tAnswers[x.sid]?.answers||{}; if(!a.qs.some(q=>filled(d[a.key+'_'+q.k]))) return;
+    out+=`\n[${x.sid}${hideName?'':' '+x.name}]\n`; a.qs.forEach(q=>{ const id=a.key+'_'+q.k; const lab=shortLabel(id); out+=(lab?`- ${lab}: `:'')+((d[id]||'').trim()||'(안 씀)')+'\n'; }); });
+  return out;
+}
+function renderSetting(){
+  const url=location.href.split('#')[0].split('?')[0];
+  $('linkIn').value=url;
+  $('qrBox').innerHTML=`<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=${encodeURIComponent(url)}">`;
+  if(document.activeElement!==$('rosterIn')) $('rosterIn').value=settings.roster||'';
+  $('btnLock').textContent = settings.locked ? '잠김 · 눌러서 다시 열기' : '열림 · 눌러서 잠그기';
+  $('btnLock').className = 'btn sm ' + (settings.locked ? 'sub' : '');
+  const ids=Object.keys(tStudents).sort();
+  $('pwTable').innerHTML = ids.length ? ids.map(sid=>`<tr><td>${sid} ${esc(tStudents[sid].name||'')}</td><td style="text-align:right">${tStudents[sid].pw?`<button class="btn sub sm" data-reset="${sid}">비밀번호 초기화</button>`:'<span class="meta">초기화됨</span>'}</td></tr>`).join('') : '<tr><td class="meta">아직 없어요.</td></tr>';
+  $('pwTable').querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{
+    const sid=b.dataset.reset; await C_STU.doc(sid).set({pw:firebase.firestore.FieldValue.delete()},{merge:true});
+    tStudents[sid].pw=null; renderSetting(); toast(`${sid} 비밀번호를 초기화했어요.`);
+  });
+}
+function copy(text){
+  (navigator.clipboard?.writeText(text) || Promise.reject()).then(()=>toast('복사했어요.')).catch(()=>{
+    const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('복사했어요.'); });
+}
+function downloadCsv(){
+  const head=['학번','이름','상태','마지막 저장', ...FIELDS.map(f=>f.area.title+(f.area.qs.length>1?' - '+f.q.label:''))];
+  const rows=allSids().map(x=>{ const d=tAnswers[x.sid]; return [x.sid, x.name, statusOf(x.sid).txt, d?.updatedAt?fmtTime(d.updatedAt):'', ...FIELDS.map(f=>(d?.answers?.[f.id]||'').trim())]; });
+  const csv=[head,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='2026_202_자기평가서.csv'; a.click();
+}
+
+/* ───────── 연결 ───────── */
+$('btnLogin').onclick=studentLogin;
+['inSid','inName','inPw'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') studentLogin(); }));
+$('btnSave').onclick=()=>saveServer(true);
+$('btnSubmit').onclick=submitForm;
+$('btnLogout').onclick=async()=>{ if(dirty) await saveServer(false); localStorage.removeItem('selfeval202_me'); me=null; $('inPw').value=''; show('vLogin'); };
+$('toTeacher').onclick=e=>{ e.preventDefault(); show('vTLogin'); setTimeout(()=>$('inTPw').focus(),50); };
+$('backStudent').onclick=e=>{ e.preventDefault(); show('vLogin'); };
+async function enterTeacher(){ sessionStorage.setItem('selfeval202_t','1'); show('vTeacher'); curSid=null; try{ await teacherLoad(); }catch(e){ toast('불러오지 못했어요.'); } }
+$('btnTLogin').onclick=()=>{ if($('inTPw').value===TEACHER_PW) enterTeacher(); else $('tErr').textContent='비밀번호가 맞지 않아요.'; };
+$('inTPw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('btnTLogin').click(); });
+$('btnTOut').onclick=()=>{ sessionStorage.removeItem('selfeval202_t'); $('inTPw').value=''; show('vLogin'); };
+$('btnReload').onclick=()=>teacherLoad().then(()=>toast('새로 불러왔어요.'));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ tTab=b.dataset.t; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  $('tStudent').classList.toggle('hidden',tTab!=='student'); $('tArea').classList.toggle('hidden',tTab!=='area'); $('tSetting').classList.toggle('hidden',tTab!=='setting'); });
+$('areaSel').onchange=renderArea;
+$('btnCopyArea').onclick=()=>copy(areaText($('hideName2').checked));
+$('btnCopyLink').onclick=()=>copy($('linkIn').value);
+$('btnSaveRoster').onclick=async()=>{ settings.roster=$('rosterIn').value; await C_SET.set({roster:settings.roster},{merge:true}); toast('명단을 저장했어요.'); renderTeacher(); };
+$('btnLock').onclick=async()=>{ settings.locked=!settings.locked; await C_SET.set({locked:settings.locked},{merge:true}); renderSetting(); toast(settings.locked?'작성을 잠갔어요.':'작성을 다시 열었어요.'); };
+$('btnCsv').onclick=downloadCsv;
+
+(async()=>{
+  if(sessionStorage.getItem('selfeval202_t')==='1'){ enterTeacher(); return; }
+  if(!(await autoLogin())) show('vLogin');
+})();
+</script>
+</body>
+</html>
